@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MYN — Make Your Nextfit
 
 Full-stack fashion web app. Frontend scaffold for a 3-person team.
@@ -187,3 +188,6 @@ Set `VITE_API_URL=http://localhost:5000` in `fashionapp/.env`.
 ---
 
 Made with ❤️ for the MYN team.
+=======
+# FashionProject
+>>>>>>> ee62bed1f852372ee02a436567802ed76cf4228b
