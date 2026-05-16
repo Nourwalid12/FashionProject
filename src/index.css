@@ -1,0 +1,395 @@
+/* ============================================
+   MYN — Make Your Nextfit
+   Global design tokens & base styles
+   ============================================ */
+
+:root {
+  /* Color palette — warm, earthy, editorial */
+  --myn-bg: #f5efe6;
+  --myn-bg-soft: #faf6ee;
+  --myn-bg-card: #ffffff;
+  --myn-cream: #ece4d5;
+  --myn-tan: #d4b896;
+  --myn-brown: #8b5e34;
+  --myn-brown-dark: #6b4423;
+  --myn-dark: #2a1f17;
+  --myn-text: #1a1a1a;
+  --myn-text-muted: #6b6b6b;
+  --myn-text-faint: #999999;
+  --myn-border: #e8e2d5;
+  --myn-accent: #c49a6c;
+
+  /* Type */
+  --myn-font-display: 'Cormorant Garamond', Georgia, serif;
+  --myn-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --myn-radius-sm: 6px;
+  --myn-radius: 10px;
+  --myn-radius-lg: 16px;
+
+  /* Transitions */
+  --myn-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--myn-bg);
+  color: var(--myn-text);
+  font-family: var(--myn-font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--myn-font-display);
+  font-weight: 400;
+  color: var(--myn-dark);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+
+p { margin: 0 0 1rem; color: var(--myn-text); }
+
+a { color: inherit; text-decoration: none; transition: opacity 0.2s var(--myn-ease); }
+a:hover { opacity: 0.7; }
+
+img { max-width: 100%; display: block; }
+
+/* ============================================
+   Layout helpers
+   ============================================ */
+.myn-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.myn-section {
+  padding: 64px 0;
+}
+
+/* ============================================
+   Button system
+   ============================================ */
+.myn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--myn-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--myn-radius-sm);
+  cursor: pointer;
+  transition: all 0.25s var(--myn-ease);
+}
+.myn-btn-primary {
+  background: var(--myn-brown);
+  color: #fff;
+}
+.myn-btn-primary:hover {
+  background: var(--myn-brown-dark);
+  opacity: 1;
+}
+.myn-btn-ghost {
+  background: transparent;
+  color: var(--myn-dark);
+  padding-left: 0;
+}
+.myn-btn-ghost:hover { color: var(--myn-brown); opacity: 1; }
+.myn-btn-outline {
+  background: transparent;
+  color: var(--myn-dark);
+  border: 1px solid var(--myn-dark);
+}
+.myn-btn-outline:hover { background: var(--myn-dark); color: #fff; opacity: 1; }
+
+/* ============================================
+   Navbar
+   ============================================ */
+.myn-nav {
+  background: var(--myn-bg);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.myn-nav.scrolled {
+  background: rgba(245, 239, 230, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--myn-border);
+}
+.myn-logo {
+  font-family: var(--myn-font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--myn-dark);
+  line-height: 1;
+}
+.myn-logo-sub {
+  display: block;
+  font-family: var(--myn-font-sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--myn-text-muted);
+  margin-top: 2px;
+}
+.myn-nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.myn-nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--myn-dark);
+  position: relative;
+}
+.myn-nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--myn-brown);
+}
+.myn-nav-icons {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.myn-nav-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  color: var(--myn-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.myn-nav-icon svg { width: 22px; height: 22px; stroke: currentColor; }
+.myn-nav-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--myn-brown);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .myn-nav { padding: 14px 20px; }
+  .myn-nav-links { display: none; }
+  .myn-container { padding: 0 20px; }
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.myn-footer {
+  background: var(--myn-bg);
+  padding: 60px 32px 30px;
+  margin-top: 80px;
+  border-top: 1px solid var(--myn-border);
+}
+.myn-footer-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  padding: 28px;
+  background: var(--myn-bg-soft);
+  border-radius: var(--myn-radius);
+  margin-bottom: 48px;
+}
+.myn-feature {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.myn-feature-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--myn-brown);
+  flex-shrink: 0;
+}
+.myn-feature-title { font-size: 14px; font-weight: 500; color: var(--myn-dark); margin: 0; }
+.myn-feature-sub { font-size: 12px; color: var(--myn-text-muted); margin: 2px 0 0; }
+
+.myn-footer-cols {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 40px;
+}
+.myn-footer h4 {
+  font-family: var(--myn-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--myn-dark);
+  margin: 0 0 18px;
+}
+.myn-footer ul { list-style: none; padding: 0; margin: 0; }
+.myn-footer li { margin-bottom: 10px; }
+.myn-footer li a { font-size: 13px; color: var(--myn-text-muted); }
+.myn-footer-bottom {
+  border-top: 1px solid var(--myn-border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--myn-text-muted);
+}
+
+@media (max-width: 768px) {
+  .myn-footer-cols { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+
+/* ============================================
+   ProductCard
+   ============================================ */
+.myn-card {
+  position: relative;
+  cursor: pointer;
+}
+.myn-card-image {
+  background: var(--myn-cream);
+  aspect-ratio: 3/4;
+  border-radius: var(--myn-radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+.myn-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--myn-ease);
+}
+.myn-card:hover .myn-card-image img { transform: scale(1.04); }
+.myn-card-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.9);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s var(--myn-ease);
+  color: var(--myn-dark);
+}
+.myn-card-heart:hover { background: #fff; }
+.myn-card-heart.active { color: var(--myn-brown); }
+.myn-card-heart svg { width: 16px; height: 16px; }
+.myn-card-name {
+  font-size: 14px;
+  margin: 12px 0 4px;
+  color: var(--myn-dark);
+}
+.myn-card-price {
+  font-size: 14px;
+  color: var(--myn-text-muted);
+  margin: 0;
+}
+.myn-card-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.myn-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--myn-border);
+}
+
+/* ============================================
+   Product grid
+   ============================================ */
+.myn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* ============================================
+   Page placeholder (for teammate pages)
+   ============================================ */
+.myn-placeholder {
+  padding: 120px 32px;
+  text-align: center;
+}
+.myn-placeholder-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--myn-brown);
+  margin-bottom: 16px;
+}
+.myn-placeholder p {
+  color: var(--myn-text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   Form fields
+   ============================================ */
+.myn-input, .myn-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--myn-font-sans);
+  font-size: 14px;
+  border: 1px solid var(--myn-border);
+  border-radius: var(--myn-radius-sm);
+  background: var(--myn-bg-card);
+  color: var(--myn-dark);
+  transition: border-color 0.2s var(--myn-ease);
+}
+.myn-input:focus, .myn-textarea:focus {
+  outline: none;
+  border-color: var(--myn-brown);
+}
+.myn-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--myn-text-muted);
+  margin-bottom: 8px;
+}
